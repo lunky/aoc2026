@@ -1,0 +1,81 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           aoc2026
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/lunky/aoc2026#readme>
+homepage:       https://github.com/lunky/aoc2026#readme
+bug-reports:    https://github.com/lunky/aoc2026/issues
+author:         Quinn Wilson
+maintainer:     Quinn.Wilson@midworld.org
+copyright:      Quinn Wilson
+license:        BSD3
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    ChangeLog.md
+
+source-repository head
+  type: git
+  location: https://github.com/lunky/aoc2026
+
+library
+  exposed-modules:
+      Day1
+      Lib
+  other-modules:
+      Paths_aoc2026
+  hs-source-dirs:
+      src
+  ghc-options: -Wall
+  build-depends:
+      base >=4.7 && <5
+  default-language: Haskell2010
+
+executable advance
+  main-is: Advance.hs
+  other-modules:
+      Paths_aoc2026
+  hs-source-dirs:
+      scripts
+  ghc-options: -Wall -main-is Advance
+  build-depends:
+      base >=4.7 && <5
+    , directory
+    , filepath
+    , text
+  default-language: Haskell2010
+
+executable aoc2026-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_aoc2026
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aoc2026
+    , base >=4.7 && <5
+  default-language: Haskell2010
+
+test-suite aoc2026-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Day1Spec
+      LibSpec
+      Paths_aoc2026
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      QuickCheck
+    , aoc2026
+    , base >=4.7 && <5
+    , hspec
+    , hspec-discover
+  default-language: Haskell2010
