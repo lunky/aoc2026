@@ -21,42 +21,41 @@ description:         Please see the README on GitHub at <https://github.com/lunk
 
 dependencies:
 - base >= 4.7 && < 5
+- containers
+- split
+- parsec
 
 ghc-options:
 - -Wall
 
 library:
   source-dirs: src
+  # stop hpack adding Paths_aoc2026 (duplicate-module warning in stack ghci)
+  when:
+  - condition: false
+    other-modules: Paths_aoc2026
 
 executables:
   aoc2026-exe:
     main:                Main.hs
     source-dirs:         app
+    when:
+    - condition: false
+      other-modules: Paths_aoc2026
     ghc-options:
-    - -threaded
     - -rtsopts
-    - -with-rtsopts=-N
     dependencies:
     - aoc2026
-
-  advance:
-    main:                Advance.hs
-    source-dirs:         scripts
-    ghc-options:
-    - -main-is Advance
-    dependencies:
-    - text
-    - filepath
-    - directory
 
 tests:
   aoc2026-test:
     main:                Spec.hs
     source-dirs:         test
+    when:
+    - condition: false
+      other-modules: Paths_aoc2026
     ghc-options:
-    - -threaded
     - -rtsopts
-    - -with-rtsopts=-N
     dependencies:
     - hspec
     - hspec-discover

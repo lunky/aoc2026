@@ -27,6 +27,7 @@ makeBlank outputPath dayNumber = do
         putStrLn ("file written : " ++ dayFileName)
 
 
+getNextNumber :: FilePath -> IO Int
 getNextNumber path = do
     files <- listDirectory path
     let days = filter (\y -> isSuffixOf ".hs" y && isPrefixOf "Day" y ) files
